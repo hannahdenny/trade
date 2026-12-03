@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Trade Law and Biopesticides</title>
+<style>
+  :root{
+    --ink:#1f2a24; --muted:#5b6a61; --line:#d9e0da; --bg:#f7f8f4; --card:#ffffff;
+    --green:#2f6b4f; --green-soft:#e6f0ea; --amber:#b7791f; --amber-soft:#fbf1df;
+    --red:#a63d32; --red-soft:#f8e5e2; --blue:#2c5c84; --blue-soft:#e4edf5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  .sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+  header{background:var(--green);color:#fff;padding:48px 20px 40px}
+  header .wrap{max-width:1000px;margin:auto}
+  header .eyebrow{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  header h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:10px 0 14px;font-weight:700}
+  header p{max-width:720px;margin:0;opacity:.95}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1000px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+  nav a{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;color:var(--muted);text-decoration:none;padding:12px 10px;white-space:nowrap;border-bottom:2px solid transparent}
+  nav a:hover,nav a.on{color:var(--green);border-bottom-color:var(--green)}
+  main{max-width:1000px;margin:auto;padding:10px 20px 60px}
+  section{padding:36px 0 8px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:26px;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  button{font-family:"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer}
+  .note{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;color:var(--muted)}
+
+  /* Concepts */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .def h3{margin:0 0 6px;font-size:19px}
+  .def p{margin:0}
+
+  /* Journey */
+  .steps{display:flex;gap:0;margin:8px 0 18px;overflow-x:auto}
+  .step{flex:1;min-width:110px;background:none;border:none;padding:0 4px;text-align:center;color:var(--muted);font-size:13px}
+  .step .dot{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--muted);position:relative}
+  .step.done .dot{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+  .step.on .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .step.on{color:var(--ink);font-weight:600}
+  .stage h3{margin:0 0 4px;font-size:21px}
+  .stage .where{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
+  .rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;background:var(--blue-soft);color:var(--blue);border-radius:20px;padding:4px 12px}
+  .nav-btns{display:flex;justify-content:space-between;margin-top:18px}
+  .btn{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:6px;padding:8px 16px;font-size:14px}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn:disabled{opacity:.35;cursor:default}
+
+  /* Tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;font-size:14px;color:var(--ink)}
+  .tab.on{background:var(--green);border-color:var(--green);color:#fff}
+  .panel h3{margin:0 0 4px}
+  .panel .src{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .panel .bio{margin-top:12px;background:var(--green-soft);border-left:4px solid var(--green);padding:10px 14px;border-radius:4px}
+  .panel .bio b{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+
+  /* Simulator */
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.sim{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;font-weight:600;margin-bottom:5px}
+  select,input[type=range]{width:100%}
+  select{font-size:15px;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:inherit}
+  .val{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;color:var(--muted)}
+  .verdict{border-radius:10px;padding:18px;min-height:100%}
+  .verdict.ok{background:var(--green-soft);border:1px solid #b9d5c4}
+  .verdict.bad{background:var(--red-soft);border:1px solid #e3bdb6}
+  .verdict.wait{background:var(--amber-soft);border:1px solid #ebd3a7}
+  .verdict h3{margin:0 0 6px;font-size:22px}
+  .verdict ul{margin:8px 0 0;padding-left:20px}
+  .bar{height:14px;background:#eef1ec;border-radius:7px;position:relative;margin:14px 0 4px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--green);border-radius:7px;transition:width .25s}
+  .bar .limit{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red)}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef2ee;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px}
+  .tablewrap{overflow-x:auto}
+
+  /* Cases */
+  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .case h3{margin:0;font-size:18px}
+  .case .meta{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .case .lesson{margin-top:8px;font-size:15.5px}
+  .case .lesson b{color:var(--green)}
+
+  /* Quiz */
+  .q{margin-bottom:18px}
+  .q p{margin:0 0 8px;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 12px;margin:5px 0;font-size:15px;color:var(--ink)}
+  .opt.right{background:var(--green-soft);border-color:var(--green)}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red)}
+  .why{font-size:15px;color:var(--muted);margin-top:4px;display:none}
+  .score{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:600}
+  footer{max-width:1000px;margin:auto;padding:20px;font-size:13px;color:var(--muted);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">A learning page</div>
+    <h1>International Trade Law and Biopesticides</h1>
+    <p>How the rules of the World Trade Organization (WTO) and the laws of importing and exporting countries shape the way biopesticides are used on farms and how farm produce crosses borders. The examples follow produce grown in Kerala.</p>
+  </div>
+</header>
+
+<nav class="sans" aria-label="Sections">
+  <div class="wrap">
+    <a href="#basics">Basics</a>
+    <a href="#journey">Export journey</a>
+    <a href="#rules">WTO rules</a>
+    <a href="#check">Border check</a>
+    <a href="#compare">National laws</a>
+    <a href="#cases">WTO disputes</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- BASICS -->
+<section id="basics">
+  <h2>The basic ideas</h2>
+  <p class="lead">Four ideas are needed to follow the rest of the page.</p>
+  <div class="two">
+    <div class="card def"><h3>Biopesticide</h3><p>A pest-control product made from living organisms or natural materials, such as bacteria, fungi, viruses, or plant extracts like neem. Examples include <i>Trichoderma</i>, <i>Pseudomonas fluorescens</i> and <i>Beauveria bassiana</i>.</p></div>
+    <div class="card def"><h3>Pesticide residue</h3><p>The small amount of a pesticide that can remain on or in food after it is harvested.</p></div>
+    <div class="card def"><h3>Maximum Residue Limit (MRL)</h3><p>The highest residue level that a country legally allows in a food. Food above the limit can be refused at the border. The Codex Alimentarius Commission sets international MRLs, and each country also sets its own.</p></div>
+    <div class="card def"><h3>SPS measure</h3><p>A "sanitary or phytosanitary" measure: a rule that protects human, animal or plant life or health, such as a residue limit or a testing requirement. The WTO SPS Agreement controls how countries make and apply these rules.</p></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <h2>Follow an export consignment</h2>
+  <p class="lead">Choose a crop, then step through the journey from a Kerala farm to a foreign market. Each step shows the rules that apply.</p>
+  <div class="card">
+    <div class="field" style="max-width:340px">
+      <label for="crop">Crop</label>
+      <select id="crop">
+        <option>black pepper</option>
+        <option>banana</option>
+        <option>pineapple</option>
+        <option>tea</option>
+        <option>vegetables (okra, curry leaf)</option>
+      </select>
+    </div>
+    <div class="steps sans" id="steps"></div>
+    <div class="stage" id="stage"></div>
+    <div class="nav-btns">
+      <button class="btn" id="prev">&larr; Back</button>
+      <button class="btn primary" id="next">Next &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <h2>The WTO rules that matter</h2>
+  <p class="lead">Select a provision to see what it says in simple words and what it means for biopesticides.</p>
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="note">These are plain-language summaries, not the treaty text. Read the official texts on the WTO website before citing.</p>
+</section>
+
+<!-- SIMULATOR -->
+<section id="check">
+  <h2>Border check: will the consignment be accepted?</h2>
+  <p class="lead">An illustrative model of how an importing country tests produce against its residue rules. Substance names and limits are made up for teaching, except the EU default limit, which is real.</p>
+  <div class="sim">
+    <div class="card">
+      <div class="field">
+        <label for="input">Crop protection used on the farm</label>
+        <select id="input">
+          <option value="chem">Chemical pesticide "Substance X" (has an MRL)</option>
+          <option value="chemNo">Chemical pesticide "Substance Y" (no MRL set by the importer)</option>
+          <option value="bioEx">Microbial biopesticide approved in the importing country (no MRL needed)</option>
+          <option value="bioNew">Biopesticide not yet assessed by the importing country</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="market">Importing market's standard</label>
+        <select id="market">
+          <option value="codex">Follows the Codex MRL</option>
+          <option value="strict">Stricter national MRL (higher level of protection)</option>
+          <option value="eu">EU-style rule: default limit of 0.01 mg/kg where no specific MRL exists</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="res">Residue found in the sample: <span id="resv" class="val"></span></label>
+        <input type="range" id="res" min="0" max="100" value="20">
+      </div>
+      <p class="note">Illustrative values: Codex MRL for Substance X = 0.50 mg/kg; stricter national MRL = 0.10 mg/kg.</p>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<!-- NATIONAL LAWS -->
+<section id="compare">
+  <h2>How different systems regulate biopesticides</h2>
+  <p class="lead">A simple comparison of the main laws. Exporters must satisfy both their own country's rules and the importing country's rules.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Level</th><th>Main law or body</th><th>What it does for biopesticides</th></tr></thead>
+    <tbody>
+      <tr><td>International</td><td>Codex Alimentarius Commission (FAO/WHO)</td><td>Sets international food standards, including MRLs. The SPS Agreement names Codex as the reference for food safety.</td></tr>
+      <tr><td>India</td><td>Insecticides Act, 1968; Central Insecticides Board and Registration Committee (CIB&amp;RC)</td><td>Biopesticides need registration before sale, under a law first written for chemical pesticides. A draft Pesticides Management Bill was released for comment in January 2026.</td></tr>
+      <tr><td>India</td><td>Food Safety and Standards (Contaminants, Toxins and Residues) Regulations, 2011; Export Inspection Council</td><td>Set residue limits for food sold in India and run residue testing and certification for some exports.</td></tr>
+      <tr><td>European Union</td><td>Regulation (EC) No 1107/2009; Regulation (EC) No 396/2005; Regulations (EU) 2022/1438 to 2022/1441</td><td>Approval of active substances and products; MRLs, with a default limit of 0.01 mg/kg where none is set; since 21 November 2022, data rules written specifically for micro-organisms.</td></tr>
+      <tr><td>United States</td><td>Federal Insecticide, Fungicide, and Rodenticide Act (FIFRA); EPA</td><td>Registration, with a separate EPA division for biopesticides; many biopesticides are exempt from the need for a residue tolerance.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <h2>Lessons from WTO disputes</h2>
+  <p class="lead">No WTO dispute has been about biopesticides. These SPS disputes show how the rules above are read, which matters for any residue or approval rule that affects biopesticides.</p>
+  <div class="cases">
+    <div class="card case">
+      <h3>EC &ndash; Hormones</h3>
+      <div class="meta">WT/DS26, WT/DS48 &middot; Appellate Body report 1998 &middot; SPS Arts 3.3, 5.1</div>
+      The EU banned beef from cattle treated with growth hormones.
+      <div class="lesson"><b>Lesson:</b> a country may choose protection higher than the international standard, but its measure must rest on a proper risk assessment.</div>
+    </div>
+    <div class="card case">
+      <h3>Australia &ndash; Salmon</h3>
+      <div class="meta">WT/DS18 &middot; Appellate Body report 1998 &middot; SPS Arts 5.1, 5.6</div>
+      Australia restricted imports of fresh salmon from Canada.
+      <div class="lesson"><b>Lesson:</b> a measure must not be more trade-restrictive than needed when a less restrictive option would give the same protection.</div>
+    </div>
+    <div class="card case">
+      <h3>Japan &ndash; Apples</h3>
+      <div class="meta">WT/DS245 &middot; Appellate Body report 2003 &middot; SPS Arts 2.2, 5.7</div>
+      Japan placed strict conditions on US apples because of fire blight.
+      <div class="lesson"><b>Lesson:</b> provisional measures under Art 5.7 are allowed only where scientific evidence is truly insufficient, not merely uncertain.</div>
+    </div>
+    <div class="card case">
+      <h3>India &ndash; Agricultural Products</h3>
+      <div class="meta">WT/DS430 &middot; Appellate Body report 2015 &middot; SPS Arts 3, 5.1</div>
+      India restricted imports from countries reporting avian influenza.
+      <div class="lesson"><b>Lesson:</b> India itself was found to have departed from the international standard without a risk assessment &mdash; a reminder that the rules bind importers and exporters alike.</div>
+    </div>
+  </div>
+  <p class="note">Report numbers and years should be checked against the WTO dispute pages before citing.</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2>Check your understanding</h2>
+  <p class="lead">Five quick questions. Pick an answer to see the explanation.</p>
+  <div class="card" id="quizbox"></div>
+  <p class="score" id="score"></p>
+</section>
+
+</main>
+
+<footer>
+  Teaching page. Summaries of law are simplified; read the primary texts (WTO agreements, EU Official Journal, Indian statutes) before relying on them. Values in the border check are illustrative except the EU default limit of 0.01 mg/kg.
+</footer>
+
+<script>
+/* ---------- Export journey ---------- */
+const journey = [
+  {t:"On the farm", w:"Kerala, India",
+   d:c=>`A farmer protects the ${c} crop. Using a registered biopesticide in place of a chemical pesticide lowers the risk of residues later. Under Indian law, the product must be registered with the CIB&RC before it can be sold.`,
+   r:["Insecticides Act, 1968","Agreement on Agriculture, Annex 2 (public support for pest control, research, extension)"]},
+  {t:"Buying inputs", w:"Kerala, India",
+   d:c=>`The farmer needs a biopesticide that is genuine, correctly labelled and of the stated strength. Poor-quality or fake products can fail to control pests, which pushes farmers back to chemicals. Access to safe and properly informed inputs is a farmer's interest that the law must protect.`,
+   r:["Insecticides Act, 1968 (registration, labelling, quality)","SPS Art 9 (technical help for developing countries)"]},
+  {t:"Residue testing", w:"Laboratory, India",
+   d:c=>`Before export, samples of the ${c} are tested for pesticide residues. Testing labs, sampling plans and certification all add cost. Biopesticides often leave no residue of concern, which can make testing simpler.`,
+   r:["Export Inspection Council","SPS Art 10 (special treatment for developing countries)"]},
+  {t:"Shipping", w:"Kochi port",
+   d:c=>`The ${c} leaves with export documents and, where required, a phytosanitary certificate. The exporter must know the importing country's MRLs, which can be different from Codex limits.`,
+   r:["SPS Art 3 (harmonisation with Codex)","SPS Art 7 and Annex B (publishing SPS rules)"]},
+  {t:"Border check", w:"Importing country",
+   d:c=>`The importing country samples the ${c}. If a residue is above its MRL, or a substance is not approved there, the consignment can be refused. The importer's rule must have a scientific basis and must not be more trade-restrictive than needed.`,
+   r:["SPS Art 2.2 (science)","SPS Art 5.1 (risk assessment)","SPS Art 5.6 (least trade-restrictive)","SPS Art 5.7 (provisional measures)"]},
+  {t:"Accepted or rejected", w:"Importing country",
+   d:c=>`If accepted, the ${c} enters the market. If rejected, the Trade Facilitation Agreement lets the importer send it back to the exporter or re-send it to another buyer, subject to the importing country's laws, instead of having it destroyed. A rejection also harms the reputation of later exports from the same region, as the 2018 Saudi detention of Indian cardamom showed.`,
+   r:["TFA Art 10.8 (rejected goods)","WTO dispute settlement (if a measure is challenged)"]}
+];
+let step=0;
+const stepsEl=document.getElementById('steps'), stageEl=document.getElementById('stage'), cropEl=document.getElementById('crop');
+function drawJourney(){
+  stepsEl.innerHTML=journey.map((j,i)=>`<button class="step ${i<step?'done':''} ${i===step?'on':''}" data-i="${i}"><div class="dot">${i+1}</div>${j.t}</button>`).join('');
+  const j=journey[step];
+  stageEl.innerHTML=`<div class="where">${j.w}</div><h3>${j.t}</h3><p>${j.d(cropEl.value)}</p><div class="rules">${j.r.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
+  document.getElementById('prev').disabled=step===0;
+  document.getElementById('next').disabled=step===journey.length-1;
+}
+stepsEl.addEventListener('click',e=>{const b=e.target.closest('.step'); if(b){step=+b.dataset.i;drawJourney();}});
+document.getElementById('prev').onclick=()=>{if(step>0){step--;drawJourney();}};
+document.getElementById('next').onclick=()=>{if(step<journey.length-1){step++;drawJourney();}};
+cropEl.onchange=drawJourney;
+drawJourney();
+
+/* ---------- WTO rules ---------- */
+const rules=[
+  {k:"SPS 2.2",h:"Science as the basis",s:"SPS Agreement, Article 2.2",
+   p:"A country may apply an SPS measure only as far as needed to protect life or health. The measure must be based on scientific principles and cannot be kept without enough scientific evidence (except as Article 5.7 allows).",
+   b:"An importer cannot refuse produce treated with a biopesticide simply because the product is unfamiliar; it needs a scientific reason."},
+  {k:"SPS 3",h:"Harmonisation with international standards",s:"SPS Agreement, Article 3",
+   p:"Countries should base their measures on international standards, such as Codex MRLs. Measures that follow these standards are presumed to be consistent with the Agreement. A country may set a higher level of protection if it has a scientific justification.",
+   b:"Codex has few standards written for biopesticides, so importing countries often apply their own rules, which differ from one market to another."},
+  {k:"SPS 5.1",h:"Risk assessment",s:"SPS Agreement, Article 5.1",
+   p:"Every SPS measure must be based on an assessment of the risks, taking into account the methods developed by international organisations.",
+   b:"Risk assessment methods built for chemicals do not always suit living micro-organisms. The EU rewrote its data rules for micro-organisms in 2022 for this reason."},
+  {k:"SPS 5.6",h:"Least trade-restrictive measure",s:"SPS Agreement, Article 5.6",
+   p:"A measure must not restrict trade more than needed to reach the country's chosen level of protection, if a less restrictive option is reasonably available.",
+   b:"Rejecting all produce for a trace of an unlisted, low-risk biological substance may be more restrictive than necessary."},
+  {k:"SPS 5.7",h:"Provisional measures",s:"SPS Agreement, Article 5.7",
+   p:"Where scientific evidence is insufficient, a country may adopt a temporary measure on the basis of available information. It must seek more information and review the measure within a reasonable time.",
+   b:"New biopesticide strains may face temporary limits, but those limits should not become permanent without a review."},
+  {k:"SPS 9",h:"Technical assistance",s:"SPS Agreement, Article 9",
+   p:"Members agree to help other Members, especially developing countries, through technical assistance such as training, laboratory facilities and advice.",
+   b:"Help with testing laboratories and registration capacity can let developing countries use and export biopesticide-grown produce."},
+  {k:"SPS 10",h:"Special and differential treatment",s:"SPS Agreement, Article 10",
+   p:"In preparing and applying SPS measures, Members must take account of the special needs of developing countries, for example through longer time to comply.",
+   b:"Small farmers in countries such as India may need longer phase-in periods when a market tightens its residue rules."},
+  {k:"AoA Annex 2",h:"Green box support",s:"Agreement on Agriculture, Annex 2, paragraph 2",
+   p:"Government services such as research, pest and disease control, training and extension can be supported without reduction commitments, if they have no or minimal trade-distorting effect.",
+   b:"Public funding for biopesticide research, farmer training and pest-control programmes can generally fit within the green box."},
+  {k:"TFA 10.8",h:"Rejected goods",s:"Trade Facilitation Agreement, Article 10.8",
+   p:"When goods are rejected for failing SPS or technical rules, the importing country shall, subject to its laws, allow the importer to re-send or return them to the exporter or another person the exporter names.",
+   b:"An exporter whose consignment fails a residue test can try to recover value instead of losing the goods entirely."}
+];
+let rIdx=0;
+const tabsEl=document.getElementById('tabs'), panelEl=document.getElementById('panel');
+function drawRules(){
+  tabsEl.innerHTML=rules.map((r,i)=>`<button class="tab ${i===rIdx?'on':''}" data-i="${i}">${r.k}</button>`).join('');
+  const r=rules[rIdx];
+  panelEl.innerHTML=`<h3>${r.h}</h3><div class="src">${r.s}</div><p>${r.p}</p><div class="bio"><b>For biopesticides</b><br>${r.b}</div>`;
+}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b){rIdx=+b.dataset.i;drawRules();}});
+drawRules();
+
+/* ---------- Border check simulator ---------- */
+const inp=document.getElementById('input'), mkt=document.getElementById('market'), res=document.getElementById('res'), resv=document.getElementById('resv'), ver=document.getElementById('verdict');
+function level(){return +(res.value/100).toFixed(2);} // 0.00 to 1.00 mg/kg
+function bar(v,lim){const max=1;return `<div class="bar"><div class="fill" style="width:${Math.min(v/max*100,100)}%"></div>${lim!=null?`<div class="limit" style="left:calc(${Math.min(lim/max*100,100)}% - 1px)"></div>`:''}</div><div class="note">Bar: residue found (0 to 1.00 mg/kg). Red line: the limit applied.</div>`;}
+function check(){
+  const v=level(); resv.textContent=v.toFixed(2)+" mg/kg";
+  const i=inp.value, m=mkt.value; let lim=null, cls, title, why=[], rules=[];
+  if(i==='bioEx'){
+    cls='ok'; title='Accepted';
+    why.push('The importing country has approved this micro-organism and does not require an MRL for it, so the residue level does not decide the outcome.');
+    why.push('This is the main trade advantage of approved biopesticides: fewer residue failures.');
+    rules=['SPS Art 2.2','SPS Art 5.1'];
+  } else if(i==='bioNew'){
+    cls='wait'; title='Uncertain: may be held';
+    why.push('The importing country has not assessed this biopesticide. It may hold or refuse the consignment, or apply a temporary limit.');
+    if(m==='eu'){lim=0.01; why.push('Under an EU-style rule, the default limit of 0.01 mg/kg may apply until the substance is assessed or listed as not needing an MRL.'); if(v>lim){cls='bad';title='Likely rejected';}}
+    why.push('Any temporary limit must be reviewed within a reasonable time once more information is available.');
+    rules=['SPS Art 5.7','SPS Art 3','TFA Art 10.8'];
+  } else if(i==='chemNo'){
+    lim = m==='eu'?0.01:(m==='strict'?0.01:null);
+    if(m==='codex'){cls='wait';title='Depends on national law';why.push('No Codex MRL exists for Substance Y, so the importing country\'s own law decides. Many countries then apply a very low default limit.');}
+    else{ cls=v<=lim?'ok':'bad'; title=v<=lim?'Accepted':'Rejected'; why.push(`No specific MRL is set, so a default limit of ${lim.toFixed(2)} mg/kg applies.`);}
+    rules=['SPS Art 3','SPS Art 5.1','TFA Art 10.8'];
+  } else {
+    lim = m==='codex'?0.5:(m==='strict'?0.1:0.5);
+    cls=v<=lim?'ok':'bad'; title=v<=lim?'Accepted':'Rejected';
+    why.push(m==='strict'?'The importer uses a stricter limit than Codex. This is allowed if it has a scientific justification and a risk assessment (SPS Arts 3.3 and 5.1).':'The limit follows the Codex standard, so it is presumed to be consistent with the SPS Agreement (SPS Art 3.2).');
+    rules=m==='strict'?['SPS Art 3.3','SPS Art 5.1','SPS Art 5.6']:['SPS Art 3.2'];
+    if(cls==='bad') rules.push('TFA Art 10.8');
+  }
+  if(cls==='bad') why.push('Because the goods were rejected on SPS grounds, the importer can ask to return them to the exporter or re-send them to another buyer instead of destroying them.');
+  ver.className='verdict '+cls;
+  ver.innerHTML=`<div class="note">Result</div><h3>${title}</h3>${(i==='bioEx'||lim===null)?'':bar(v,lim)}<ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul><div class="rules">${rules.map(r=>`<span class="chip">${r}</span>`).join('')}</div>`;
+}
+[inp,mkt,res].forEach(e=>e.addEventListener('input',check)); check();
+
+/* ---------- Quiz ---------- */
+const quiz=[
+  {q:"Which body sets the international MRLs that the SPS Agreement treats as the reference for food safety?",o:["World Health Organization alone","Codex Alimentarius Commission","International Plant Protection Convention","WTO Secretariat"],a:1,
+   w:"The SPS Agreement names the Codex Alimentarius Commission for food safety standards, including MRLs."},
+  {q:"An importing country sets a residue limit stricter than Codex. When is this allowed?",o:["Never","Only for developing countries","When it has a scientific justification and a risk assessment","Whenever domestic farmers ask for it"],a:2,
+   w:"SPS Arts 3.3 and 5.1 allow a higher level of protection if it is scientifically justified and based on a risk assessment."},
+  {q:"Which provision lets an importer return goods rejected on SPS grounds instead of having them destroyed?",o:["SPS Art 5.7","TFA Art 10.8","AoA Art 6","GATT Art XX"],a:1,
+   w:"Trade Facilitation Agreement Art 10.8 deals with rejected goods."},
+  {q:"Government funding for biopesticide research and farmer training is most likely to fall within:",o:["The amber box","The green box (AoA Annex 2)","Export subsidies","Anti-dumping duties"],a:1,
+   w:"Annex 2, paragraph 2 lists general services such as research, pest and disease control, training and extension."},
+  {q:"A new biopesticide strain has not been assessed by the importing country. What may it do under SPS Art 5.7?",o:["Ban it permanently without review","Adopt a temporary measure and review it within a reasonable time","Nothing at all","Ask the exporter to pay a fine"],a:1,
+   w:"Provisional measures are allowed where evidence is insufficient, but the country must seek more information and review them."}
+];
+const qb=document.getElementById('quizbox'), sc=document.getElementById('score'); let answered=0, correct=0;
+qb.innerHTML=quiz.map((x,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${x.q}</p>${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div class="why">${x.w}</div></div>`).join('');
+qb.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b) return; const box=b.closest('.q'); if(box.dataset.done) return;
+  const x=quiz[+box.dataset.q], j=+b.dataset.j; box.dataset.done=1; answered++;
+  box.querySelectorAll('.opt')[x.a].classList.add('right');
+  if(j===x.a) correct++; else b.classList.add('wrong');
+  box.querySelector('.why').style.display='block';
+  sc.textContent=`Score: ${correct} of ${answered} answered`+(answered===quiz.length?` (finished)`:``);
+});
+
+/* ---------- Nav highlight ---------- */
+const links=[...document.querySelectorAll('nav a')];
+const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
